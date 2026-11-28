@@ -15,7 +15,7 @@
  *     case Firebase changed the token.
  *   - Blocked: nothing (the member can allow it in iPhone Settings).
  *
- * The Firebase SDK (assets/vendor/firebase) is only downloaded when needed.
+ * The Firebase SDK (assets/js/firebase) is only downloaded when needed.
  */
 (function () {
   'use strict';

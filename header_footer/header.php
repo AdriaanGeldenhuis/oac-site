@@ -213,6 +213,6 @@ $pwaPushStrings = [
   'failed' => t_hdr('pwa_push_failed'),
   'blocked' => t_hdr('pwa_push_blocked'),
 ];
-$pwaPushSdk = oac_asset('/assets/vendor/firebase/firebase-app-compat.js') . ' ' . oac_asset('/assets/vendor/firebase/firebase-messaging-compat.js');
+$pwaPushSdk = oac_asset('/assets/js/firebase/firebase-app-compat.js') . ' ' . oac_asset('/assets/js/firebase/firebase-messaging-compat.js');
 ?>
 <script src="<?= oac_asset('/assets/js/pwa-push.js') ?>"<?= pwa_push_attrs() ?> data-sdk="<?= htmlspecialchars($pwaPushSdk, ENT_QUOTES, 'UTF-8') ?>" data-strings="<?= htmlspecialchars((string)json_encode($pwaPushStrings, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8') ?>"></script>
