@@ -313,6 +313,7 @@ $accountData = [
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <?php require_once dirname(__DIR__) . '/includes/pwa.php'; pwa_head(); ?>
   <meta name="csrf-token" content="<?= esc(csrf_token()) ?>">
   <title><?= esc(t('edit_profile')) ?></title>
 

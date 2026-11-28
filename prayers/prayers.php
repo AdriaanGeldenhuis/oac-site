@@ -55,6 +55,7 @@ $icons = [
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <?php require_once dirname(__DIR__) . '/includes/pwa.php'; pwa_head(); ?>
     <title><?= pr_e(__t('prayers', $lang)) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

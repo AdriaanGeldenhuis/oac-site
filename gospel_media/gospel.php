@@ -271,6 +271,7 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APO
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <?php require_once dirname(__DIR__) . '/includes/pwa.php'; pwa_head(); ?>
     <title><?= gm_e($notice === null ? $roomTitle : t('gospel_media')) ?> - Gospel Media</title>
 
     <!-- Reveal-on-scroll only hides content once we know JS is running -->

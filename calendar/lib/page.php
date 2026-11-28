@@ -52,6 +52,7 @@ function cal_render_head(string $title): void {
     ?>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <?php require_once dirname(__DIR__, 2) . '/includes/pwa.php'; pwa_head(); ?>
     <title><?= cal_e($title) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

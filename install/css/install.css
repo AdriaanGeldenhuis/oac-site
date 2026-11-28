@@ -1,0 +1,240 @@
+/* =====================================================================
+   /install/ — Install OAC on an iPhone. Mobile first, the site's dark
+   charcoal with rose gold (header.css / login.css).
+   ===================================================================== */
+
+:root {
+  --inst-bg: #0a0a0a;
+  --inst-card: #171514;
+  --inst-border: rgba(232, 180, 168, 0.16);
+  --inst-text: #f5ebe6;
+  --inst-muted: #b9aea8;
+  --inst-rose: #e8b4a8;
+  --inst-rose-rgb: 232, 180, 168;
+  --inst-warn: #f2c27b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at top, rgba(var(--inst-rose-rgb), 0.10), transparent 60%),
+    var(--inst-bg);
+  color: var(--inst-text);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.inst {
+  max-width: 520px;
+  margin: 0 auto;
+  padding:
+    calc(16px + env(safe-area-inset-top, 0px))
+    16px
+    calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ===== LANGUAGES ===== */
+
+.inst-langs {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.inst-langs a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--inst-muted);
+  font-size: 14px;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.inst-langs a[aria-current="true"] {
+  color: var(--inst-text);
+  border-color: var(--inst-border);
+}
+
+/* ===== HEADING ===== */
+
+.inst-head {
+  text-align: center;
+  padding: 16px 0 24px;
+}
+
+.inst-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--inst-border);
+}
+
+.inst-head h1 {
+  margin: 20px 0 8px;
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.inst-intro {
+  margin: 0;
+  color: var(--inst-muted);
+}
+
+/* ===== CARDS ===== */
+
+.inst-card {
+  background: var(--inst-card);
+  border: 1px solid var(--inst-border);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.inst-card[hidden] {
+  display: none;
+}
+
+.inst-card > h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.inst-card > p {
+  margin: 0 0 16px;
+  color: var(--inst-muted);
+}
+
+.inst-card--alert {
+  border-color: rgba(242, 194, 123, 0.45);
+}
+
+.inst-warn {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(242, 194, 123, 0.12);
+  color: var(--inst-warn);
+  font-size: 14px;
+}
+
+.inst-warn[hidden] {
+  display: none;
+}
+
+/* ===== STEPS ===== */
+
+.inst-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.inst-steps li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--inst-border);
+}
+
+.inst-steps li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.inst-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--inst-rose-rgb), 0.16);
+  color: var(--inst-rose);
+  font-weight: 700;
+}
+
+.inst-steps h2 {
+  margin: 4px 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.inst-steps p {
+  margin: 0;
+  color: var(--inst-muted);
+  font-size: 15px;
+}
+
+.inst-glyph {
+  width: 22px;
+  height: 22px;
+  margin-left: 4px;
+  vertical-align: -5px;
+  fill: #4a9eff;
+}
+
+.inst-note {
+  margin: 8px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--inst-border);
+  color: var(--inst-muted);
+  font-size: 14px;
+}
+
+/* ===== BUTTONS & LINKS ===== */
+
+.inst-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--inst-rose);
+  color: #1a1412;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inst-btn:focus-visible,
+.inst-langs a:focus-visible,
+.inst-foot a:focus-visible {
+  outline: 2px solid var(--inst-rose);
+  outline-offset: 2px;
+}
+
+.inst-url {
+  word-break: break-all;
+  font-weight: 600;
+  color: var(--inst-text) !important;
+}
+
+.inst-foot {
+  text-align: center;
+  color: var(--inst-muted);
+  margin: 24px 0 0;
+}
+
+.inst-foot a {
+  color: var(--inst-rose);
+  font-weight: 600;
+}

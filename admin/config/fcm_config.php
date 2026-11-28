@@ -204,6 +204,11 @@ function sendFcmNotification($tokens, string $title, string $body, array $data =
                     'android' => [
                         'priority' => 'HIGH'
                     ],
+                    // iPhone app (web token): deliver now, keep a day if the
+                    // phone is off. Android tokens ignore this block.
+                    'webpush' => [
+                        'headers' => ['Urgency' => 'high', 'TTL' => '86400']
+                    ],
                     'data' => isset($perToken[$token]) ? fcmPayload(array_merge($data, $perToken[$token]), $title, $body) : $payload
                 ]
             ];

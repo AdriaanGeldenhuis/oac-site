@@ -1,0 +1,118 @@
+/* =====================================================================
+   "Turn on notifications" card - the iPhone app (home-screen PWA) only.
+   Drawn by /assets/js/pwa-push.js; colours come from header.css.
+   ===================================================================== */
+
+.oac-push {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 10050;
+  max-width: 480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--ghf-bg-card, #171514);
+  border: 1px solid var(--ghf-border, rgba(232, 180, 168, 0.16));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  color: var(--ghf-text, #f5ebe6);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  transform: translateY(calc(100% + 24px));
+  opacity: 0;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.oac-push.is-on {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.oac-push-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(var(--ghf-rose-rgb, 232, 180, 168), 0.16);
+  color: var(--ghf-text-rose, #e8b4a8);
+}
+
+.oac-push-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.oac-push-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.oac-push-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+
+.oac-push-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.oac-push-actions[hidden] {
+  display: none;
+}
+
+.oac-push-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid var(--ghf-border, rgba(232, 180, 168, 0.16));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.oac-push-btn--on {
+  border-color: transparent;
+  background: var(--ghf-text-rose, #e8b4a8);
+  color: #1a1412;
+}
+
+.oac-push-btn:focus-visible {
+  outline: 2px solid var(--ghf-text-rose, #e8b4a8);
+  outline-offset: 2px;
+}
+
+.oac-push-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+[data-theme="light"] .oac-push {
+  box-shadow: 0 12px 40px rgba(17, 24, 39, 0.18);
+}
+
+[data-theme="light"] .oac-push-btn--on {
+  color: #ffffff;
+  background: #8a6d2f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oac-push {
+    transition: none;
+  }
+}

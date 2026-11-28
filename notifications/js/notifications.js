@@ -167,8 +167,15 @@
       }
     } catch (e) { /* an older app without it */ }
   }
-  const trayClear = (id) => native('clearNotification', id);
-  const trayClearAll = () => native('clearAllNotifications');
+  // The iPhone app: the service worker shows the pushes (sw.js)
+  function swTray(message) {
+    try {
+      const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (sw) sw.postMessage(Object.assign({ type: 'oac-clear-notification' }, message));
+    } catch (e) { /* no worker on this page */ }
+  }
+  const trayClear = (id) => { native('clearNotification', id); swTray({ id: id }); };
+  const trayClearAll = () => { native('clearAllNotifications'); swTray({ all: true }); };
 
   // ===== TOAST =====
   let toastTimer = 0;

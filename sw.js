@@ -2,8 +2,14 @@
  * OAC service worker - Welcome, the Bible, Sing Emmanuel and Lering without
  * internet.
  *
- * Registered by /offline/js/offline.js, only inside the Android app. It has
- * to live in the web root so that its scope is the whole site.
+ * Registered by /offline/js/offline.js inside the Android app and in the
+ * iPhone app (the site added to the home screen, see /install/). It has to
+ * live in the web root so that its scope is the whole site.
+ *
+ * Push (iPhone app only; the Android app shows its own): the site's Firebase
+ * pushes arrive here and are shown on the phone. A tap opens the push's
+ * click_url (/notifications/open.php, which takes the notification down).
+ * The notifications page takes shown ones down too ('oac-clear-notification').
  *
  *   Pages      /welcome.php, /bible/bible.php, /singemmanuel/singemmanuel.php,
  *              /lering/lering.php (the teaching of the month and the year
@@ -308,12 +314,95 @@ async function forgetMember() {
   await cache.delete(META_KEY); // the next login warms up at once
 }
 
+// ===== PUSH (the iPhone app) =====
+
+const PUSH_ICON = '/assets/pwa/icon-192.png';
+const PUSH_DEFAULT_LINK = '/notifications/notifications.php';
+
+/**
+ * A push from Firebase (admin/config/fcm_config.php sends data only: title,
+ * body, click_url, notification_id). iOS stops the pushes of an app that
+ * receives one without showing it, so something is always shown.
+ */
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (e) {
+    payload = { data: { body: event.data ? event.data.text() : '' } };
+  }
+  const data = Object.assign({}, payload.notification || {}, payload.data || {});
+
+  const title = String(data.title || 'OAC');
+  const id = parseInt(data.notification_id || '', 10);
+  const options = {
+    body: String(data.body || ''),
+    icon: PUSH_ICON,
+    badge: PUSH_ICON,
+    data: { url: ownPath(data.click_url || data.link), id: id > 0 ? id : 0 },
+  };
+  // One per stored notification, so the page can take it down by its id
+  if (id > 0) options.tag = 'oac-' + id;
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || PUSH_DEFAULT_LINK, self.location.origin).href;
+
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const win = windows.find((c) => new URL(c.url).origin === self.location.origin);
+    if (win) {
+      try {
+        await win.focus();
+      } catch (e) { /* already in front */ }
+      try {
+        if (typeof win.navigate === 'function' && await win.navigate(url)) return;
+      } catch (e) { /* not ours to steer: ask the page itself */ }
+      win.postMessage({ type: 'oac-open', url: url }); // assets/js/pwa-push.js
+      return;
+    }
+    await self.clients.openWindow(url);
+  })());
+});
+
+/**
+ * Where a push points, always on this app's own address: click_url is the
+ * full address on oacapp.co.za (FCM_SITE_URL) and the app may run on www, so
+ * only its path is kept. Nothing to go by: the notifications page.
+ */
+function ownPath(link) {
+  try {
+    const url = new URL(String(link || ''), self.location.origin);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return PUSH_DEFAULT_LINK;
+    return url.pathname + url.search + url.hash;
+  } catch (e) {
+    return PUSH_DEFAULT_LINK;
+  }
+}
+
+/** The notifications page opened or deleted some: they leave the phone's list too. id 0 = all. */
+async function clearShown(id) {
+  const shown = await self.registration.getNotifications(id > 0 ? { tag: 'oac-' + id } : {});
+  shown.forEach((n) => n.close());
+}
+
 // ===== WARM-UP =====
 
 let warming = null;
 
 self.addEventListener('message', (event) => {
   const data = event.data || {};
+  if (data.type === 'oac-clear-notification') {
+    // { id: 12 } takes one down, { all: true } every one
+    const id = parseInt(data.id, 10);
+    if (id > 0 || data.all === true) {
+      event.waitUntil(clearShown(id > 0 ? id : 0).catch(() => {}));
+    }
+    return;
+  }
   if (data.type !== 'oac-warm') return;
   if (!warming) {
     warming = warm().catch(() => {}).then(() => { warming = null; });

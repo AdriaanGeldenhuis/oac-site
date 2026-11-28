@@ -92,6 +92,7 @@ function lr_other_lang_note(string $shownIn): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <?php require_once dirname(__DIR__) . '/includes/pwa.php'; pwa_head(); ?>
   <title><?= lr_e(t('teaching')) ?> - OAC APP</title>
 
   <script>

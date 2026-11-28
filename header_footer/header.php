@@ -10,6 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // Include languages config
 require_once __DIR__ . '/../includes/languages.php';
 require_once __DIR__ . '/../includes/offline.php';
+require_once __DIR__ . '/../includes/pwa.php';
 
 // Language handling - support all 5 languages
 if (isset($_GET['lang']) && in_array($_GET['lang'], SUPPORTED_LANGS, true)) {
@@ -92,6 +93,7 @@ function isActive($url, $currentPath) {
 ?>
 <link rel="stylesheet" href="<?= oac_asset('/header_footer/css/header.css') ?>">
 <link rel="stylesheet" href="<?= oac_asset('/offline/css/offline.css') ?>">
+<link rel="stylesheet" href="<?= oac_asset('/assets/css/pwa-push.css') ?>">
 
 <header class="ghf-header" id="ghfHeader">
   <div class="ghf-container">
@@ -200,3 +202,17 @@ function isActive($url, $currentPath) {
 <script src="<?= oac_asset('/header_footer/js/header.js') ?>"></script>
 <script src="<?= oac_asset('/assets/js/fcm-bridge.js') ?>"></script>
 <script src="<?= oac_asset('/offline/js/offline.js') ?>"></script>
+<?php
+// Push in the iPhone app (includes/pwa.php): the card's text and the Firebase SDK it loads when needed
+$pwaPushStrings = [
+  'title' => t_hdr('pwa_push_title'),
+  'text' => t_hdr('pwa_push_text'),
+  'on' => t_hdr('pwa_push_on'),
+  'later' => t_hdr('pwa_push_later'),
+  'done' => t_hdr('pwa_push_done'),
+  'failed' => t_hdr('pwa_push_failed'),
+  'blocked' => t_hdr('pwa_push_blocked'),
+];
+$pwaPushSdk = oac_asset('/assets/vendor/firebase/firebase-app-compat.js') . ' ' . oac_asset('/assets/vendor/firebase/firebase-messaging-compat.js');
+?>
+<script src="<?= oac_asset('/assets/js/pwa-push.js') ?>"<?= pwa_push_attrs() ?> data-sdk="<?= htmlspecialchars($pwaPushSdk, ENT_QUOTES, 'UTF-8') ?>" data-strings="<?= htmlspecialchars((string)json_encode($pwaPushStrings, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8') ?>"></script>

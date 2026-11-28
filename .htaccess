@@ -1,5 +1,10 @@
 Options -Indexes
 
+# The iPhone app's manifest (includes/pwa.php)
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
 # ===========================================
 # CACHING STRATEGY
 # ===========================================
@@ -24,8 +29,8 @@ Options -Indexes
     Header set Expires "0"
   </FilesMatch>
 
-  # HTML FILES - No cache
-  <FilesMatch "\.html$">
+  # HTML FILES and the app manifest - No cache
+  <FilesMatch "\.(html|webmanifest)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires "0"

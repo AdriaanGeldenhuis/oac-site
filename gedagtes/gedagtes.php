@@ -54,6 +54,7 @@ $copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <?php require_once dirname(__DIR__) . '/includes/pwa.php'; pwa_head(); ?>
     <title><?= gd_e(__t('thought_history', $lang)) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

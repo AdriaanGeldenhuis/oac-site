@@ -8954,6 +8954,167 @@ define('UI_TRANSLATIONS', [
         'af' => 'Nog nie in jou taal nie. Hier in: {lang}',
         'en' => 'Not yet in your language. Shown in: {lang}',
         'pt' => 'Ainda não está no seu idioma. Mostrado em: {lang}'
+    ],
+
+    // The iPhone app: "Turn on notifications" card (assets/js/pwa-push.js).
+    // zu/xh/st fall back to English.
+    'pwa_push_title' => [
+        'af' => 'Skakel kennisgewings aan',
+        'en' => 'Turn on notifications',
+        'pt' => 'Ativar notificações'
+    ],
+    'pwa_push_text' => [
+        'af' => 'Kry gebedsversoeke, die daaglikse gedagte en herinneringe op hierdie foon.',
+        'en' => 'Get prayer requests, the daily thought and reminders on this phone.',
+        'pt' => 'Receba pedidos de oração, o pensamento diário e lembretes neste telemóvel.'
+    ],
+    'pwa_push_on' => [
+        'af' => 'Skakel aan',
+        'en' => 'Turn on',
+        'pt' => 'Ativar'
+    ],
+    'pwa_push_later' => [
+        'af' => 'Nie nou nie',
+        'en' => 'Not now',
+        'pt' => 'Agora não'
+    ],
+    'pwa_push_done' => [
+        'af' => 'Kennisgewings is aan.',
+        'en' => 'Notifications are on.',
+        'pt' => 'As notificações estão ativas.'
+    ],
+    'pwa_push_failed' => [
+        'af' => 'Kon nie nou kennisgewings aanskakel nie. Probeer later weer.',
+        'en' => 'Could not turn on notifications now. Try again later.',
+        'pt' => 'Não foi possível ativar as notificações agora. Tente mais tarde.'
+    ],
+    'pwa_push_blocked' => [
+        'af' => 'Kennisgewings is af. Skakel dit aan in Settings > Notifications > OAC.',
+        'en' => 'Notifications are off. Turn them on in Settings > Notifications > OAC.',
+        'pt' => 'As notificações estão desativadas. Ative-as em Definições > Notificações > OAC.'
+    ],
+
+    // Install page for iPhones (/install/). Written in af/en/pt only.
+    // iPhones have no Afrikaans, so the af steps also give the English button names.
+    'inst_page_title' => [
+        'af' => 'Installeer OAC',
+        'en' => 'Install OAC',
+        'pt' => 'Instalar OAC'
+    ],
+    'inst_heading' => [
+        'af' => 'OAC op jou iPhone',
+        'en' => 'OAC on your iPhone',
+        'pt' => 'OAC no seu iPhone'
+    ],
+    'inst_intro' => [
+        'af' => "Installeer die app in 'n paar sekondes. Dis gratis en jy het nie die App Store nodig nie.",
+        'en' => "Install the app in a few seconds. It is free and you don't need the App Store.",
+        'pt' => 'Instale a aplicação em poucos segundos. É grátis e não precisa da App Store.'
+    ],
+    'inst_step1_title' => [
+        'af' => 'Tik op die Deel-knoppie (Share)',
+        'en' => 'Tap the Share button',
+        'pt' => 'Toque no botão Partilhar'
+    ],
+    'inst_step1_text' => [
+        'af' => "Onderaan in Safari (op 'n iPad: bo-aan).",
+        'en' => 'At the bottom of Safari (on an iPad: at the top).',
+        'pt' => 'Na parte de baixo do Safari (no iPad: em cima).'
+    ],
+    'inst_step2_title' => [
+        'af' => 'Tik op "Add to Home Screen"',
+        'en' => 'Tap "Add to Home Screen"',
+        'pt' => 'Toque em "Adicionar ao ecrã principal"'
+    ],
+    'inst_step2_text' => [
+        'af' => 'Rol af in die lys as jy dit nie dadelik sien nie.',
+        'en' => "Scroll down the list if you don't see it right away.",
+        'pt' => 'Deslize a lista para baixo se não o vir logo.'
+    ],
+    'inst_step3_title' => [
+        'af' => 'Tik op "Add"',
+        'en' => 'Tap "Add"',
+        'pt' => 'Toque em "Adicionar"'
+    ],
+    'inst_step3_text' => [
+        'af' => 'Bo regs. Die OAC-ikoon is nou op jou tuisskerm.',
+        'en' => 'At the top right. The OAC icon is now on your home screen.',
+        'pt' => 'No canto superior direito. O ícone OAC está agora no seu ecrã principal.'
+    ],
+    'inst_step4_title' => [
+        'af' => 'Maak OAC oop en meld aan',
+        'en' => 'Open OAC and sign in',
+        'pt' => 'Abra o OAC e inicie sessão'
+    ],
+    'inst_step4_text' => [
+        'af' => 'Tik op "Skakel aan" wanneer die app vra oor kennisgewings.',
+        'en' => 'Tap "Turn on" when the app asks about notifications.',
+        'pt' => 'Toque em "Ativar" quando a aplicação perguntar sobre notificações.'
+    ],
+    'inst_no_share' => [
+        'af' => 'Sien jy nie die Deel-knoppie nie? Tik eers op die kompas-ikoon om hierdie bladsy in Safari oop te maak.',
+        'en' => "Don't see the Share button? Tap the compass icon first to open this page in Safari.",
+        'pt' => 'Não vê o botão Partilhar? Toque primeiro no ícone da bússola para abrir esta página no Safari.'
+    ],
+    'inst_old_ios' => [
+        'af' => 'Jou iPhone se iOS is ouer as 16.4. Die app werk, maar kennisgewings werk eers ná \'n opdatering (Settings > General > Software Update).',
+        'en' => 'Your iPhone runs an iOS older than 16.4. The app works, but notifications need an update first (Settings > General > Software Update).',
+        'pt' => 'O seu iPhone tem um iOS anterior ao 16.4. A aplicação funciona, mas as notificações precisam primeiro de uma atualização (Definições > Geral > Atualização de software).'
+    ],
+    'inst_inapp_title' => [
+        'af' => 'Maak eers in Safari oop',
+        'en' => 'Open in Safari first',
+        'pt' => 'Abra primeiro no Safari'
+    ],
+    'inst_inapp_text' => [
+        'af' => "Hierdie bladsy is binne 'n ander app oopgemaak. Kopieer die skakel en plak dit in Safari.",
+        'en' => 'This page opened inside another app. Copy the link and paste it in Safari.',
+        'pt' => 'Esta página abriu dentro de outra aplicação. Copie a ligação e cole-a no Safari.'
+    ],
+    'inst_copy' => [
+        'af' => 'Kopieer skakel',
+        'en' => 'Copy link',
+        'pt' => 'Copiar ligação'
+    ],
+    'inst_copied' => [
+        'af' => 'Gekopieer',
+        'en' => 'Copied',
+        'pt' => 'Copiado'
+    ],
+    'inst_android_title' => [
+        'af' => 'Op Android',
+        'en' => 'On Android',
+        'pt' => 'No Android'
+    ],
+    'inst_android_text' => [
+        'af' => 'Laai die OAC-app van Google Play af.',
+        'en' => 'Get the OAC app from Google Play.',
+        'pt' => 'Instale a aplicação OAC a partir do Google Play.'
+    ],
+    'inst_android_btn' => [
+        'af' => 'Kry dit op Google Play',
+        'en' => 'Get it on Google Play',
+        'pt' => 'Obter no Google Play'
+    ],
+    'inst_desktop_title' => [
+        'af' => 'Maak hierdie bladsy op jou iPhone oop',
+        'en' => 'Open this page on your iPhone',
+        'pt' => 'Abra esta página no seu iPhone'
+    ],
+    'inst_desktop_text' => [
+        'af' => 'Stuur vir jouself hierdie skakel en maak dit in Safari oop:',
+        'en' => 'Send yourself this link and open it in Safari:',
+        'pt' => 'Envie esta ligação para si e abra-a no Safari:'
+    ],
+    'inst_have_app' => [
+        'af' => 'Het jy reeds die app?',
+        'en' => 'Already have the app?',
+        'pt' => 'Já tem a aplicação?'
+    ],
+    'inst_sign_in' => [
+        'af' => 'Meld aan',
+        'en' => 'Sign in',
+        'pt' => 'Iniciar sessão'
     ]
 
 ]);

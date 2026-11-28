@@ -53,6 +53,7 @@ $icons = [
     <meta charset="utf-8">
     <!-- interactive-widget: the phone's keyboard makes the page smaller instead of sliding it up -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <?php require_once dirname(__DIR__) . '/includes/pwa.php'; pwa_head(); ?>
     <title><?= dy_e(__t('my_diary', $lang)) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

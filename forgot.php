@@ -83,6 +83,7 @@ $csrf = csrf_token();
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<?php require_once __DIR__ . '/includes/pwa.php'; pwa_head(); ?>
 <title>Forgot Password</title>
 <link rel="stylesheet" href="/assets/css/login.css">
 </head>

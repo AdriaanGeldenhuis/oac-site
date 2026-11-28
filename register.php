@@ -128,6 +128,7 @@ $congregations = $pdo->query("SELECT * FROM congregations ORDER BY name")->fetch
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<?php require_once __DIR__ . '/includes/pwa.php'; pwa_head(); ?>
 <title>Register</title>
 <link rel="stylesheet" href="/assets/css/register.css">
 </head>

@@ -173,6 +173,7 @@ $nameSize = $nameLen > 18 ? ' wc-hello--sm' : ($nameLen > 10 ? ' wc-hello--md' :
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <?php require_once __DIR__ . '/includes/pwa.php'; pwa_head(); ?>
   <title><?= wc_e(t('page_title_welcome')) ?></title>
 
   <!-- Reveal-on-scroll only hides content once we know JS is running -->

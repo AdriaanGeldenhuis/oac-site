@@ -115,6 +115,7 @@ $csrf = csrf_token();
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<?php require_once __DIR__ . '/includes/pwa.php'; pwa_head(); ?>
 <title>Login</title>
 <link rel="stylesheet" href="/assets/css/login.css">
 </head>
@@ -151,6 +152,8 @@ $csrf = csrf_token();
   </form>
 
   <p><a href="/register.php">Create account</a> | <a href="/forgot.php">Forgot password?</a></p>
+  <!-- iPhone in the browser: how to install the app (/install/). Hidden in the app itself. -->
+  <p id="installLink" hidden><a href="/install/">Install the app on your iPhone</a></p>
 </div>
 
 <script>
@@ -158,6 +161,13 @@ function togglePw(id) {
   const pw = document.getElementById(id);
   pw.type = pw.type === 'password' ? 'text' : 'password';
 }
+(function () {
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const installed = window.navigator.standalone === true
+    || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  if (ios && !installed) document.getElementById('installLink').hidden = false;
+})();
 </script>
 </body>
 </html>

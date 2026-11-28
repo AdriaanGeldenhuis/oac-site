@@ -129,6 +129,7 @@ $VER = (string)@filemtime(__DIR__ . '/js/elders.js') . '.' . (string)@filemtime(
     <!-- resizes-content: the on-screen keyboard shrinks the page, so the
          toolbar and the paste bar stay visible above it -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <?php require_once dirname(__DIR__) . '/includes/pwa.php'; pwa_head(); ?>
     <title><?= e(t('edit_teaching')) ?></title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
